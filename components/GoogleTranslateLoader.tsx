@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { SUPPORTED_LANGS } from "@/lib/languages";
 import { usePathname } from "next/navigation";
 
 type TranslateWindow = Window & {
@@ -22,7 +23,6 @@ type TranslateWindow = Window & {
 
 const STORAGE_KEY = "pb_lang";
 const DEFAULT_LANG = "en";
-const SUPPORTED_LANGS = ["en", "fr", "de", "es"];
 
 function setTranslateCookie(lang: string) {
   const normalized = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
@@ -53,6 +53,7 @@ export function GoogleTranslateLoader() {
       ? storedLang
       : DEFAULT_LANG;
 
+    setTranslateCookie(targetLang);
     const translateWindow = window as TranslateWindow;
     translateWindow.googleTranslateElementInit = () => {
       if (translateWindow.google?.translate?.TranslateElement) {
@@ -64,7 +65,6 @@ export function GoogleTranslateLoader() {
           },
           "google_translate_element",
         );
-        setTranslateCookie(targetLang);
         applyLanguageToWidget(targetLang);
       }
     };
@@ -83,7 +83,6 @@ export function GoogleTranslateLoader() {
       script.async = true;
       document.body.appendChild(script);
     } else {
-      setTranslateCookie(targetLang);
       applyLanguageToWidget(targetLang);
     }
   }, []);

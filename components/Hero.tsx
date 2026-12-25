@@ -9,7 +9,21 @@ import { useLanguage } from "@/lib/hooks/useLanguage";
 export function Hero() {
   const language = useLanguage();
   const text =
-      language === "pt"
+      language === "zh-CN"
+        ? {
+            titleLine1: "预约附近的",
+            titleLine2: "美容服务",
+            subtitle: "智能推荐适合您的美容产品，轻松预约优质沙龙服务。",
+            shopCta: "选购产品",
+            bookCta: "立即预约",
+            statScans: "美容检测次数",
+            statPartners: "合作沙龙",
+            statProducts: "产品",
+            hairSpa: "头发护理",
+            todayTime: "今天 · 16:30",
+            ratingLabel: "客户评分",
+          }
+      : language === "pt"
         ? {
             titleLine1: "Reserve o seu serviço de beleza",
             titleLine2: "Serviço nas proximidades",

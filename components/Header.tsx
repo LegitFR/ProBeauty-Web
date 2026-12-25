@@ -1,4 +1,6 @@
 "use client";
+
+import { languageOptions } from "@/lib/languages";
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "./ui/button";
@@ -129,7 +131,21 @@ export function Header() {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const wishlistItems = getWishlistTotal();
   const isPortuguese = selectedLanguage === "pt";
-  const text = isPortuguese
+  const text = selectedLanguage === "zh-CN"
+    ? {
+        listBusiness: "商家入驻",
+        offers: "优惠",
+        myProfile: "个人资料",
+        signOut: "退出登录",
+        logIn: "登录",
+        getStarted: "立即开始",
+        shop: "商城",
+        salons: "沙龙",
+        specialOffers: "特别优惠",
+        translate: "语言",
+        translateAria: "选择语言",
+      }
+    : isPortuguese
     ? {
         listBusiness: "Registe a sua empresa",
         offers: "Ofertas",
@@ -156,14 +172,6 @@ export function Header() {
         translate: "Translate",
         translateAria: "Translate page",
       };
-
-  const languageOptions = [
-    { value: "en", label: "English" },
-    { value: "fr", label: "French" },
-    { value: "de", label: "German" },
-    { value: "es", label: "Spanish" },
-    { value: "pt", label: "Portuguese" },
-  ];
 
   const handleLanguageChange = (nextLanguage: string) => {
     setSelectedLanguage(nextLanguage);
@@ -232,6 +240,7 @@ export function Header() {
               </Link>
               <div className="relative">
                 <select
+                  translate="no"
                   value={selectedLanguage}
                   onChange={(event) => handleLanguageChange(event.target.value)}
                   aria-label={text.translateAria}
@@ -461,6 +470,7 @@ export function Header() {
                     {text.translate}
                   </label>
                   <select
+                    translate="no"
                     value={selectedLanguage}
                     onChange={(event) =>
                       handleLanguageChange(event.target.value)
