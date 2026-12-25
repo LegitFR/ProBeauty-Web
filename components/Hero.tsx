@@ -56,7 +56,8 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-hero"
+      translate={language === "zh-CN" ? "no" : undefined}
+      className={`relative min-h-screen flex items-center overflow-hidden bg-hero ${language === "zh-CN" ? "notranslate" : ""}`}
     >
       {/* Orange Gradient - Left Center Hemisphere */}
       <div
@@ -194,10 +195,21 @@ export function Hero() {
             <div className="hero-svg-wrap relative">
               <img
                 src="/probeauty-hero.png"
-                alt="Beauty service showcase"
+                alt={language === "zh-CN" ? "美发服务展示" : "Beauty service showcase"}
                 className="hero-svg-image"
               />
-
+              {/* The original artwork contains two English badges. */}
+              {language === "zh-CN" && (
+                <div className="absolute inset-0 text-white text-center [container-type:inline-size]">
+                  <div className="absolute left-0 top-[31%] flex h-[16.5%] w-[31%] flex-col items-center justify-center rounded-[2cqw] bg-linear-to-r from-stone-600 to-stone-800 text-[3cqw] leading-tight">
+                    <span>{text.hairSpa}</span>
+                    <span>{text.todayTime}</span>
+                  </div>
+                  <div className="absolute right-0 top-[69.2%] flex h-[12.5%] w-[28%] items-center justify-center rounded-[2cqw] bg-linear-to-r from-stone-800 to-stone-600 text-[2.7cqw]">
+                    4.9 ★ {text.ratingLabel}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>

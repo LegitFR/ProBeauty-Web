@@ -192,7 +192,8 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        translate={selectedLanguage === "zh-CN" ? "no" : undefined}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${selectedLanguage === "zh-CN" ? "notranslate" : ""} ${
           isScrolled || needsSolidBg
             ? "bg-[#1e1e1e] lg:bg-black/95 backdrop-blur-md border-b border-gray-800"
             : "bg-[#1e1e1e] lg:bg-transparent"
